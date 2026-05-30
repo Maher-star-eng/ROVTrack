@@ -1,0 +1,113 @@
+/**
+ * index.css
+ * Tailwind layers + global ROVTrack styles: glassmorphism panels, the
+ * fixed Three.js canvas layer, HUD typography, and scrollbars.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: #010d15;
+  color: #cbd5e1;
+  font-family: 'IBM Plex Mono', monospace;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* Financial figures: fixed-width digits so columns align. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  /* Full-screen Three.js canvas — behind everything. */
+  .three-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Glass panel over the ocean. */
+  .glass-panel {
+    background: rgba(4, 10, 22, 0.74);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid rgba(0, 229, 255, 0.1);
+    border-radius: 16px;
+    box-shadow:
+      0 0 0 0.5px rgba(0, 229, 255, 0.06) inset,
+      0 8px 32px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Applied while the ROV surges toward the camera. */
+  .glass-panel.rov-near {
+    border-color: rgba(0, 229, 255, 0.22);
+    box-shadow:
+      0 0 40px rgba(0, 229, 255, 0.07),
+      0 8px 32px rgba(0, 0, 0, 0.6);
+    transition: border-color 0.8s ease, box-shadow 0.8s ease;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg bg-ocean-mid border border-ocean-border px-3 py-2 text-sm text-slate-100
+      placeholder:text-status-neutral focus:border-sonar-cyan/50 focus:outline-none focus:ring-1 focus:ring-sonar-cyan/30;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-sonar-cyan/15 border border-sonar-cyan/40
+      px-4 py-2 text-sm font-medium text-sonar-cyan transition hover:bg-sonar-cyan/25 disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-ocean-border px-4 py-2
+      text-sm text-slate-300 transition hover:border-sonar-cyan/30 hover:text-sonar-cyan;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-status-loss/40 bg-status-loss/10
+      px-4 py-2 text-sm text-status-loss transition hover:bg-status-loss/20;
+  }
+
+  .label-text {
+    @apply text-xs uppercase tracking-wider text-status-neutral;
+  }
+}
+
+/* Slim sonar-styled scrollbars. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.2);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.35);
+}
